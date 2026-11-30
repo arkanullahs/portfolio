@@ -167,8 +167,8 @@ export const projects: Project[] = [
         href: "https://github.com/arkanullahs/nextEd",
         live: "https://nexted-frontend.vercel.app",
         image: {
-            src: "/shots/nexted-home.webp",
-            alt: "NextEd’s Bangla homepage with an online class and a library of free sample lessons",
+            src: "/shots/nexted-classroom-devices.webp",
+            alt: "The NextEd desktop classroom homepage alongside its mobile sign-in screen in a phone frame",
             width: 1280,
             height: 720,
         },
