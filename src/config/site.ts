@@ -10,10 +10,10 @@ export const site = {
     firstName: "Arkanullah",
 
     /* Headline that reads well to recruiters scanning quickly */
-    role: "Software engineer · CSE graduate · Full-stack, AI & Linux",
+    role: "Full Stack Software Engineer",
 
     /* Hero, under the tagline */
-    seeking: "Looking for a full-time software engineering role.",
+    seeking: "Looking for a full-time full-stack role.",
 
     /* Hero lead and meta description */
     tagline:
@@ -25,9 +25,9 @@ export const site = {
         "BhaloPhone is the clearest example. Buying a phone here means opening a dozen shop tabs and guessing, so I built the thing that reads 17 shops for you: scrapers, a RAG pipeline over real listings, an LLM layer that survives free-tier limits, and a content pipeline that posts prices and reels every day. When the managed database cut us off, I moved the whole backend onto an old Android phone at home. Founder, backend, frontend and ops.",
         "Before that: eCrunchies (2023, Flutter and Firebase), NextEd (2024, MERN) and BookNest (2025, Laravel and React). Each went from an empty repo to something that works, solo or with a classmate or two.",
         "Outside the web stack I built RockSolid, open-source firmware for the TP-Link TL-WR841N v14. OpenWrt ships no image for it because the router has only 4 MB of flash, so I configured and cross-compiled the Linux kernel and OpenWrt from source, cut both down until they fit, and tuned the WiFi for a crowded neighbourhood. It runs on a real router and the source is on GitHub.",
-        "In 2026 I also built norFleet as freelance client work: shift and fuel records for Altan Transport, a haulage business in Norway.",
-        "I'm CTO at Ascend IELTS, where I built the learner progress tracker and run video lesson production.",
-        "I'm looking for a full-time software engineering role.",
+        "I built norFleet as a prototype for Altan Transport, a Norwegian haulage business, to track shifts and fuel.",
+        "Since August 2026, I’ve built and maintained the learner progress tracker for Ascend IELTS as a project-based software developer. I also edit its video lessons.",
+        "I'm looking for a full-time full-stack role.",
     ] as const,
 
     location: "Dhaka, Bangladesh",

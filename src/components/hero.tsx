@@ -33,7 +33,7 @@ export function Hero() {
                             />
                         </div>
                         <div className="text-sm leading-snug" style={{ color: "var(--text-muted)" }}>
-                            Software engineer
+                            {site.role}
                             <br />
                             CSE, AUST 2026
                         </div>

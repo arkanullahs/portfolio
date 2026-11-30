@@ -106,7 +106,7 @@ export const projects: Project[] = [
         id: "norfleet",
         year: "2026",
         title: "norFleet for Altan Transport",
-        blurb: "Shift and fuel records for a haulage business in Norway. Freelance client work.",
+        blurb: "A prototype for tracking shifts and fuel at a Norwegian haulage business.",
         description:
             "Drivers record shifts, breaks and fuel from their phones. The owner reviews each driver's month, approves it and exports the figures for the accountant. Times follow Europe/Oslo and money is in NOK.",
         highlights: [
@@ -117,7 +117,7 @@ export const projects: Project[] = [
         stack: ["React", "TypeScript", "Cloudflare Workers", "D1", "Vite"],
         emoji: "NF",
         cover: "browser",
-        badge: "Client work · Private repo",
+        badge: "Client prototype · Private repo",
         image: {
             src: "/shots/norfleet.png",
             alt: "norFleet admin overview on desktop and the driver app on a phone, with demo data",
@@ -140,7 +140,7 @@ export const projects: Project[] = [
         stack: ["React", "TypeScript", "Cloudflare Workers", "D1", "Discord API", "Vitest"],
         emoji: "AT",
         cover: "browser",
-        badge: "Built as CTO of Ascend IELTS · Private repo",
+        badge: "Paid development project · Private repo",
         image: {
             src: "/shots/ascend.png",
             alt: "Ascend instructor overview on desktop and the learner view on a phone, with demo data",
