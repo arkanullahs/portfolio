@@ -1,19 +1,15 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { flagship } from "@/config/projects";
 
 import { SectionHeading } from "@/components/section-heading";
-import { useScrollReveal } from "@/lib/use-scroll-reveal";
 
 /**
  * BhaloPhone's dark theme colors
  */
 
 export function Flagship() {
-    const revealRef = useScrollReveal();
     const p = flagship;
     if (!p) return null;
 
@@ -22,7 +18,7 @@ export function Flagship() {
             id="flagship"
             className="snap-major section-x relative py-16 sm:py-24"
         >
-            <div ref={revealRef} className="container-x">
+            <div className="container-x">
                 <SectionHeading
                     title="BhaloPhone"
                     description={p.blurb}
@@ -30,7 +26,7 @@ export function Flagship() {
 
                 <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
                     {/* ── Live product card + metrics ─────────────────── */}
-                    <div className="scroll-reveal lg:col-span-6 lg:order-2">
+                    <div className="lg:col-span-6 lg:order-2">
                         <LiveSiteShowcase href={p.live ?? "https://bhalophone.com"} />
 
                         {p.metrics && (
@@ -65,7 +61,7 @@ export function Flagship() {
                     </div>
 
                     {/* ── The write-up ────────────────────────────────── */}
-                    <div className="scroll-reveal lg:col-span-6 lg:order-1" style={{ animationDelay: "120ms" }}>
+                    <div className="lg:col-span-6 lg:order-1">
                         {p.role && (
                             <div
                                 className="text-sm font-medium"

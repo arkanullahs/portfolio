@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/config/site";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeTokens } from "@/components/theme-tokens";
+import { PortfolioLoader } from "@/components/portfolio-loader";
 import { ContactModalProvider } from "@/components/contact-modal";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -135,6 +136,7 @@ export default function RootLayout({
                 />
             </head>
             <body className="font-sans antialiased" suppressHydrationWarning>
+                <PortfolioLoader />
                 <ThemeProvider
                     attribute="class"
                     defaultTheme="system"

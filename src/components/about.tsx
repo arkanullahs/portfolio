@@ -1,22 +1,18 @@
-"use client";
-
 import { Briefcase, GraduationCap } from "lucide-react";
 import { experience } from "@/config/experience";
 import { site } from "@/config/site";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { SectionHeading } from "@/components/section-heading";
-import { useScrollReveal } from "@/lib/use-scroll-reveal";
 
 export function About() {
-    const revealRef = useScrollReveal();
 
     return (
         <section id="about" className="snap-major section-x relative py-16 sm:py-24">
-            <div ref={revealRef} className="container-x grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="container-x grid grid-cols-1 gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                     <SectionHeading title="About" />
 
-                    <div className="scroll-reveal mt-6 space-y-4">
+                    <div className="mt-6 space-y-4">
                         {site.about.map((p, i) => (
                             <p
                                 key={i}
@@ -28,7 +24,7 @@ export function About() {
                         ))}
                     </div>
 
-                    <div className="scroll-reveal mt-8" style={{ animationDelay: "150ms" }}>
+                    <div className="mt-8">
                         <GlassCard className="flex items-center gap-4 p-5">
                             <div
                                 className="grid h-12 w-12 place-items-center rounded-2xl border"
@@ -69,11 +65,9 @@ export function About() {
                         Beyond the code
                     </h3>
                     <ol className="relative space-y-5 sm:ml-3">
-                        {experience.map((job, i) => (
+                        {experience.map((job) => (
                             <li
                                 key={job.company}
-                                className="scroll-reveal"
-                                style={{ animationDelay: `${i * 100 + 200}ms` }}
                             >
                                 <GlassCard className="p-6">
                                     <div className="flex flex-wrap items-start justify-between gap-4">

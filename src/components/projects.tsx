@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight, Check, Github } from "lucide-react";
 import type { Project } from "@/config/projects";
@@ -7,25 +5,40 @@ import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { SectionHeading } from "@/components/section-heading";
 import Image from "next/image";
 import { SkillIcon } from "@/components/brand-icons";
-import { useScrollReveal } from "@/lib/use-scroll-reveal";
 
 export function Projects({ id, title, projects }: { id: string; title: string; projects: Project[] }) {
-    const revealRef = useScrollReveal();
 
     return (
         <section id={id} className="snap-major section-x relative py-16 sm:py-20">
-            <div ref={revealRef} className="container-x">
+            <div className="container-x">
                 <SectionHeading title={title} />
 
-                <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-                    {projects.map((p, i) => (
+                {projects.every(project => project.paid) ? projects.map((project) => (
+                    <article key={project.id} className="mt-8 grid items-center gap-8 border-y border-[var(--glass-border)] py-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:py-12">
+                        <div>
+                            <p className="text-sm text-[var(--text-muted)]">{project.year}</p>
+                            <h3 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{project.title}</h3>
+                            <p className="mt-2 text-base font-medium text-[var(--accent-text)]">{project.role}</p>
+                            <p className="mt-5 max-w-prose leading-relaxed text-[var(--color-2)]">{project.description}</p>
+                            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-muted)] marker:text-[var(--accent-text)]">
+                                {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                            </ul>
+                        </div>
+                        {project.image && (
+                            <figure>
+                                <Image src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height}
+                                    sizes="(min-width: 1440px) 700px, (min-width: 1024px) 52vw, 100vw" className="h-auto w-full rounded-xl border border-[var(--glass-border)]" />
+                                <figcaption className="mt-2 text-sm text-[var(--text-muted)]">Instructor and learner views with demo data.</figcaption>
+                            </figure>
+                        )}
+                    </article>
+                )) : <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+                    {projects.map((p) => (
                         <div
                             key={p.id}
-                            className={projects.length === 1 ? "scroll-reveal md:col-span-2" : "scroll-reveal"}
-                            style={{ animationDelay: `${i * 120}ms` }}
                         >
                             <CardLink href={p.live && p.href ? undefined : p.href ?? p.live} label={p.href ? `${p.title} on GitHub` : `Visit ${p.title}`}>
-                                <GlassCard className={`lift group relative overflow-hidden p-0 ${projects.length === 1 ? "md:grid md:grid-cols-2 md:items-center" : ""}`}>
+                                <GlassCard className="lift group relative overflow-hidden p-0">
                                     {p.image && (
                                         <div
                                             className="overflow-hidden rounded-t-[23px] border-b"
@@ -138,7 +151,7 @@ export function Projects({ id, title, projects }: { id: string; title: string; p
                             </CardLink>
                         </div>
                     ))}
-                </div>
+                </div>}
             </div>
         </section>
     );

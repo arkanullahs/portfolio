@@ -270,6 +270,30 @@ body {
 @media (min-width: 1024px) { .section-x { padding-left: 3rem; padding-right: 3rem; } }
 .container-x { margin-inline: auto; width: 100%; max-width: 80rem; }
 
+#portfolio-loading {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 1.5rem;
+  color: var(--color-1);
+  background: var(--background);
+}
+#portfolio-loading[open] { display: grid; place-items: center; }
+#portfolio-loading::backdrop { background: var(--background); }
+.loader-content { width: min(19rem, 100%); }
+#loading-name { font-size: 2rem; font-weight: 600; letter-spacing: -.035em; }
+.loader-content progress { width: 100%; height: .3rem; margin: 1rem 0 .5rem; accent-color: var(--accent-text); }
+#loading-status, .loader-content button { font-size: .875rem; color: var(--text-muted); }
+.loader-content button { margin-top: 1rem; padding-block: .65rem; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .loader-content progress { visibility: hidden; }
+}
+
 html, body { overflow-x: hidden; max-width: 100%; }
 * { min-width: 0; }
 
@@ -303,21 +327,6 @@ html {
 }
 .snap-major {
   scroll-snap-align: start;
-}
-
-/* ============================================================
-   SCROLL-REVEAL — elements animate in as you scroll to them
-   ============================================================ */
-@keyframes scroll-reveal {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(24px);
-}
-.scroll-reveal.is-visible {
-  animation: scroll-reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* ============================================================

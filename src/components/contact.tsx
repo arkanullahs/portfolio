@@ -5,15 +5,13 @@ import { site } from "@/config/site";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { useContactModal } from "@/components/contact-modal";
-import { useScrollReveal } from "@/lib/use-scroll-reveal";
 
 export function Contact() {
     const { open } = useContactModal();
-    const revealRef = useScrollReveal();
 
     return (
         <section id="contact" className="snap-major section-x relative pb-24 pt-12">
-            <div ref={revealRef} className="container-x">
+            <div className="container-x">
                 <div className="mx-auto max-w-3xl">
                     <GlassCard
                         variant="strong"

@@ -1,29 +1,23 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Trophy } from "lucide-react";
 import { achievements } from "@/config/achievements";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { SectionHeading } from "@/components/section-heading";
-import { useScrollReveal } from "@/lib/use-scroll-reveal";
 
 export function Achievements() {
-    const revealRef = useScrollReveal();
 
     return (
         <section id="achievements" className="snap-major section-x relative py-16 sm:py-24">
-            <div ref={revealRef} className="container-x">
+            <div className="container-x">
                 <SectionHeading
                     title="Awards"
                 />
 
                 <div className="mt-12 mx-auto grid grid-cols-1 gap-6 max-w-5xl">
-                    {achievements.map((a, i) => (
+                    {achievements.map((a) => (
                         <div
                             key={a.id}
-                            className="scroll-reveal"
-                            style={{ animationDelay: `${i * 120}ms` }}
                         >
                             <GlassCard className="lift group relative overflow-hidden p-0">
                                 <div className="relative z-10 aspect-[16/9] w-full overflow-hidden rounded-t-[23px]">
@@ -33,7 +27,6 @@ export function Achievements() {
                                         fill
                                         className="object-cover"
                                         sizes="(max-width: 768px) 100vw, 50vw"
-                                        priority
                                     />
                                     <span
                                         className="absolute left-4 top-4 rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur-md"

@@ -32,7 +32,7 @@ export type Project = {
     flagship?: boolean;
     /** Only rendered for the flagship. Numbers a recruiter can scan in 2s. */
     metrics?: Metric[];
-    /** Only rendered for the flagship. Sits under the title. */
+    /** Role shown on a flagship or paid project. */
     role?: string;
 };
 
@@ -130,14 +130,15 @@ export const projects: Project[] = [
         id: "ascend-tracker",
         year: "August 2026 – present",
         title: "Ascend Performance Tracker",
+        role: "Software Developer · Ascend IELTS",
         paid: true,
         blurb: "Learner progress tracking for Ascend IELTS.",
         description:
-            "A private tracker for up to 100 active learners. Instructors score learners and keep the final say over calculated suggestions; learners see their progress, a leaderboard and a speaking test page.",
+            "I built and maintain the dashboard Ascend IELTS uses to record scores and track weekly progress. Instructors review suggested scores, and learners can follow their results and take speaking tests on their phones.",
         highlights: [
             "A Discord bot reads learners' daily task posts and marks each day done or half done.",
-            "React and TypeScript on Cloudflare Workers, with D1 migrations.",
-            "Domain, Worker and D1 tests in Vitest; browser flows in Playwright.",
+            "Built the React and TypeScript interface and the REST API on Cloudflare Workers with D1.",
+            "Tested scoring and data updates with Vitest and checked the browser workflows in Playwright.",
         ],
         stack: ["React", "TypeScript", "Cloudflare Workers", "D1", "Discord API", "Vitest"],
         emoji: "AT",
@@ -166,8 +167,8 @@ export const projects: Project[] = [
         href: "https://github.com/arkanullahs/nextEd",
         live: "https://nexted-frontend.vercel.app",
         image: {
-            src: "/shots/nexted.png",
-            alt: "NextEd home page on desktop and on a phone",
+            src: "/shots/nexted-home.webp",
+            alt: "NextEd’s Bangla homepage with an online class and a library of free sample lessons",
             width: 1280,
             height: 720,
         },
