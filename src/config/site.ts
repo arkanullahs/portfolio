@@ -17,7 +17,7 @@ export const site = {
 
     /* Hero lead and meta description */
     tagline:
-        "I built BhaloPhone, a phone price site that tracks 17 shops across Bangladesh, and I run it on an old Android phone that serves as its server. I also wrote Linux firmware for a TP-Link router that OpenWrt doesn't support.",
+        "I built BhaloPhone to compare prices from 17 Bangladeshi shops and recommend phones using specs and reviews. I run its backend on an old Android phone at home.",
 
     /* About — first person, varied rhythm */
     about: [

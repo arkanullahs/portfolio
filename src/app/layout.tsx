@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/config/site";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -7,9 +7,9 @@ import { ThemeTokens } from "@/components/theme-tokens";
 import { ContactModalProvider } from "@/components/contact-modal";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const inter = Inter({
-    subsets: ["latin"],
-    weight: ["300", "400", "500", "600", "700"],
+const inter = localFont({
+    src: "../../assets/InterVariable.woff2",
+    weight: "100 900",
     display: "swap",
     variable: "--font-inter",
 });

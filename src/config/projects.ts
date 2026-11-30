@@ -27,6 +27,7 @@ export type Project = {
     cover: "browser" | "mobile";
     badge?: string;
     featured?: boolean;
+    paid?: boolean;
     /** Promotes this project to its own section above the grid. */
     flagship?: boolean;
     /** Only rendered for the flagship. Numbers a recruiter can scan in 2s. */
@@ -45,7 +46,7 @@ export const projects: Project[] = [
         description:
             "Buying a phone in Bangladesh means opening a dozen shop tabs and trusting whichever one lies least. BhaloPhone tracks about 1,300 phones and 5,400 offers across 17 shops, refreshed nightly, and answers a plain question like \"best camera under 30k\" with ranked picks tied to real, current listings. It runs on an old phone at my house.",
         highlights: [
-            "Ranks picks with RAG over embeddings and structured evidence cards, so every spec comes from database rows the model cannot invent. The LLM layer spans 13 providers with circuit breakers and key failover.",
+            "Built a Python retrieval-augmented generation (RAG) pipeline. It filters for budget and stock, uses embeddings to retrieve relevant phone specs and reviews, then asks an LLM to rank the matches and explain each pick.",
             "When the managed database cut us off, I turned a broken Walton H9 Pro into the server: rooted Android running a Debian chroot with PostgreSQL 17, PostgREST, the API, the job worker, reel rendering and a Telegram bot for operations. It sits behind a rate-limited Cloudflare Worker, crawls from a Bangladeshi home IP with a SIM-data proxy as a second exit, and CI reaches it over Tailscale.",
             "Built an automated content pipeline: 8 Facebook price posts and 5 rendered best-price reels a day, cross-posted to Instagram and YouTube Shorts.",
             "946 indexed pages (phone, best-of and versus pages) and a monthly price report, generated from the same data.",
@@ -105,8 +106,8 @@ export const projects: Project[] = [
     {
         id: "norfleet",
         year: "2026",
-        title: "norFleet for Altan Transport",
-        blurb: "A prototype for tracking shifts and fuel at a Norwegian haulage business.",
+        title: "norFleet",
+        blurb: "A shift and fuel tracking prototype built for Altan Transport, a Norwegian haulage business.",
         description:
             "Drivers record shifts, breaks and fuel from their phones. The owner reviews each driver's month, approves it and exports the figures for the accountant. Times follow Europe/Oslo and money is in NOK.",
         highlights: [
@@ -127,8 +128,9 @@ export const projects: Project[] = [
     },
     {
         id: "ascend-tracker",
-        year: "2026",
+        year: "August 2026 – present",
         title: "Ascend Performance Tracker",
+        paid: true,
         blurb: "Learner progress tracking for Ascend IELTS.",
         description:
             "A private tracker for up to 100 active learners. Instructors score learners and keep the final say over calculated suggestions; learners see their progress, a leaderboard and a speaking test page.",
@@ -177,4 +179,5 @@ export const projects: Project[] = [
 ];
 
 export const flagship = projects.find((p) => p.flagship);
-export const gridProjects = projects.filter((p) => !p.flagship);
+export const paidProjects = projects.filter((project) => project.paid);
+export const sideProjects = projects.filter((project) => !project.flagship && !project.paid);

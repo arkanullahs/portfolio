@@ -2,33 +2,30 @@
 
 import Link from "next/link";
 import { ArrowUpRight, Check, Github } from "lucide-react";
-import { gridProjects } from "@/config/projects";
+import type { Project } from "@/config/projects";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { SectionHeading } from "@/components/section-heading";
 import Image from "next/image";
 import { SkillIcon } from "@/components/brand-icons";
 import { useScrollReveal } from "@/lib/use-scroll-reveal";
 
-export function Projects() {
+export function Projects({ id, title, projects }: { id: string; title: string; projects: Project[] }) {
     const revealRef = useScrollReveal();
 
     return (
-        <section id="work" className="snap-major section-x relative py-16 sm:py-24">
+        <section id={id} className="snap-major section-x relative py-16 sm:py-20">
             <div ref={revealRef} className="container-x">
-                <SectionHeading
-                    title="Other projects"
-                    description="Newest first. Private repos have no link."
-                />
+                <SectionHeading title={title} />
 
                 <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-                    {gridProjects.map((p, i) => (
+                    {projects.map((p, i) => (
                         <div
                             key={p.id}
-                            className="scroll-reveal"
+                            className={projects.length === 1 ? "scroll-reveal md:col-span-2" : "scroll-reveal"}
                             style={{ animationDelay: `${i * 120}ms` }}
                         >
                             <CardLink href={p.href ?? p.live} label={`${p.title} on GitHub`}>
-                                <GlassCard className="lift group relative overflow-hidden p-0">
+                                <GlassCard className={`lift group relative overflow-hidden p-0 ${projects.length === 1 ? "md:grid md:grid-cols-2 md:items-center" : ""}`}>
                                     {p.image && (
                                         <div
                                             className="overflow-hidden rounded-t-[23px] border-b"

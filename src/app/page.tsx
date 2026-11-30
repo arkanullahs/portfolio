@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { About } from "@/components/about";
 import { Achievements } from "@/components/achievements";
 import { Contact } from "@/components/contact";
@@ -11,21 +12,32 @@ import { Stack } from "@/components/stack";
 import { Strengths } from "@/components/strengths";
 import { getGitHubStats } from "@/lib/github";
 import { site } from "@/config/site";
+import { paidProjects, sideProjects } from "@/config/projects";
 
-export default async function HomePage() {
-    // One fetch, shared by the hero counters and the activity graph.
-    // Null without GITHUB_TOKEN; both consumers handle that.
+async function GitHubActivity() {
     const gh = await getGitHubStats(site.githubLogin);
+    return <ContributionGraph gh={gh} />;
+}
 
+export default function HomePage() {
     return (
         <main className="relative min-h-screen">
             <LiquidBackground />
             <Nav />
             <Hero />
             <Flagship />
-            <Projects />
+            <Projects id="work" title="Paid work" projects={paidProjects} />
+            <Projects id="side-projects" title="Side projects" projects={sideProjects} />
             <Strengths />
-            <ContributionGraph gh={gh} />
+            {process.env.GITHUB_TOKEN && (
+                <Suspense fallback={
+                    <div role="status" className="mx-auto my-4 grid min-h-40 max-w-3xl place-items-center text-sm text-[var(--text-muted)]">
+                        Loading GitHub activity…
+                    </div>
+                }>
+                    <GitHubActivity />
+                </Suspense>
+            )}
             <About />
             <Stack />
             <Achievements />
