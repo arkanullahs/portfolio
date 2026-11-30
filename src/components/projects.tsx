@@ -24,7 +24,7 @@ export function Projects({ id, title, projects }: { id: string; title: string; p
                             className={projects.length === 1 ? "scroll-reveal md:col-span-2" : "scroll-reveal"}
                             style={{ animationDelay: `${i * 120}ms` }}
                         >
-                            <CardLink href={p.href ?? p.live} label={`${p.title} on GitHub`}>
+                            <CardLink href={p.live && p.href ? undefined : p.href ?? p.live} label={p.href ? `${p.title} on GitHub` : `Visit ${p.title}`}>
                                 <GlassCard className={`lift group relative overflow-hidden p-0 ${projects.length === 1 ? "md:grid md:grid-cols-2 md:items-center" : ""}`}>
                                     {p.image && (
                                         <div
@@ -61,7 +61,7 @@ export function Projects({ id, title, projects }: { id: string; title: string; p
                                             {p.title}
                                         </h3>
                                             </div>
-                                            {(p.href || p.live) && <ArrowUpRight
+                                            {Boolean(p.href) !== Boolean(p.live) && <ArrowUpRight
                                                 className="mt-1 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                                                 style={{ color: "var(--text-muted)" }}
                                                 aria-hidden
@@ -115,7 +115,16 @@ export function Projects({ id, title, projects }: { id: string; title: string; p
                                             ))}
                                         </div>
 
-                                        {p.href && (
+                                        {p.live && p.href ? (
+                                            <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
+                                                <Link href={p.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline underline-offset-4">
+                                                    Live demo <ArrowUpRight className="h-4 w-4" aria-hidden />
+                                                </Link>
+                                                <Link href={p.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline underline-offset-4">
+                                                    <Github className="h-4 w-4" aria-hidden /> Source code
+                                                </Link>
+                                            </div>
+                                        ) : p.href && (
                                             <div
                                                 className="mt-5 flex items-center gap-2 text-xs"
                                                 style={{ color: "var(--text-muted)" }}
